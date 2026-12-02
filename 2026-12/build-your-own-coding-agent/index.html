@@ -7,6 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="art/favicon.svg">
 <link rel="stylesheet" href="https://lean-software-production.github.io/brand/kit/sketchbook.css">
 <script src="https://lean-software-production.github.io/brand/kit/sketchbook.js" defer></script>
+<link rel="stylesheet" href="https://lean-software-production.github.io/brand/kit/sketchbook-motion.css">
+<script src="https://lean-software-production.github.io/brand/kit/sketchbook-motion.js" defer></script>
 <style>
   :root {
     --bg: var(--sk-page);
@@ -41,6 +43,7 @@
     overflow-y: auto;
   }
   .screen.on { display: flex; }
+  .screen { position: relative; }
 
   .eyebrow {
     font-family: var(--sk-font-label); color: var(--sk-rust-text);
@@ -67,7 +70,7 @@
   figcaption b { color: var(--accent); font-weight: 400; }
 
   /* lesson table */
-  table { width: 100%; border-collapse: collapse; font-size: clamp(14px, 1.4vw, 19px); line-height: 1.2; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(13px, min(1.4vw, 2.4vh), 19px); line-height: 1.15; }
   th {
     text-align: left; font-family: var(--sk-font-label); font-weight: 400; font-size: 1.05em;
     color: var(--sk-heading); padding: 4px 11px; border-bottom: 2.5px solid var(--sk-line);
@@ -81,6 +84,7 @@
   tr.given td.slug::after { content: " ✓ given"; color: var(--green); font-family: var(--sk-font-body); font-size: 1.1em; }
   tr.finale td { background: var(--sk-highlighter); }
   tr.finale td.n { color: var(--sk-title-text); }
+  tr.pause td { background: color-mix(in oklab, var(--sk-teal) 9%, var(--sk-page)); }
 
   .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: stretch; }
   .cols > * { min-width: 0; }
@@ -122,7 +126,7 @@
   .cols.three { grid-template-columns: repeat(3, 1fr); }
   .cols.three .card { margin-bottom: 0; }
   .cols > div { display: flex; flex-direction: column; }
-  #map td { padding-top: 2px; padding-bottom: 2px; }
+  #map td { padding-top: 1px; padding-bottom: 1px; }
   #takeaways .card .qr-url { word-break: normal; font-size: clamp(9px, .8vw, 12px); }
   #takeaways .cols .cols { grid-template-columns: 1fr 1fr; gap: 14px; }
   .cols > div > .card:only-child { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -138,10 +142,26 @@
   #intro .card:nth-child(2) { --card-line: var(--sk-slate); }
   .card a { color: var(--accent-2); text-underline-offset: 2px; }
   #takeaways .card { padding: 11px 15px; }
+  #takeaways .clinic { display: flex; font-size: clamp(15px, min(1.45vw, 2.6vh), 21px); line-height: 1.25; margin: 0 2.4em clamp(12px, 2.2vh, 22px); }
+  #takeaways .clinic img { height: 2.2em; }
+  #takeaways .clinic small { display: block; font-size: .8em; }
   .start:not(.again) .setup-head, .start.again .title-head { display: none; }
-  .start .card { padding: 10px 15px; margin-bottom: 7px; }
-  .start .cols > div:last-child .qr { max-width: clamp(110px, 17vh, 170px); }
-  .start .cols > div:last-child h3 { margin-bottom: 6px; }
+  .start .card { padding: 12px 16px; margin: 0; }
+  .start .paths { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin-bottom: 8px; }
+  .start .paths > * { min-width: 0; }
+  .start .path h3 { font-size: clamp(19px, min(2vw, 3.4vh), 28px); }
+  .start .path ol { margin: 0; padding-left: 22px; }
+  .start .path li { font-size: clamp(14px, min(1.4vw, 2.5vh), 19px); margin-bottom: 6px; }
+  .start .path li::marker { font-family: var(--sk-font-title); color: var(--sk-teal-text); }
+  .start .path pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-all; }
+  .start .path:last-child { --card-line: var(--sk-blue); }
+  .start .or { align-self: center; font-family: var(--sk-font-title); font-size: clamp(20px, 2vw, 30px); color: var(--sk-rust-text); }
+  .start .then { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 14px; align-items: center; }
+  .start .then > * { min-width: 0; }
+  .start .then pre { margin: 6px 0 0; }
+  .start .repo { text-align: center; }
+  .start .repo .qr { max-width: clamp(90px, 14vh, 150px); }
+  .start .repo .qr-url { font-size: clamp(9px, .8vw, 11px); word-break: normal; }
   .qr { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 6px; }
   #takeaways .qr { max-width: clamp(140px, 24vh, 230px); margin-top: 12px; }
   #about .card { padding: clamp(14px, 2.2vh, 24px) clamp(18px, 2vw, 32px); margin-bottom: 0; }
@@ -167,6 +187,15 @@
   #guardrails .card { margin: 0; }
   .card .qr-url, .qr-url { font-family: var(--mono); font-size: clamp(10px, 1vw, 12.5px); color: var(--text); word-break: break-all; margin: 9px 0 0; }
 
+  .notes { display: none; }
+  body.presenter .screen, body.presenter .bar { display: none !important; }
+  .presenter-view { display: none; }
+  body.presenter .presenter-view { display: flex; flex-direction: column; gap: 14px; height: 100vh; padding: 28px 36px; overflow-y: auto; }
+  .presenter-view .now { font-family: var(--sk-font-label); color: var(--sk-heading); font-size: 34px; }
+  .presenter-view .clock { font-family: var(--sk-font-title); font-size: 40px; color: var(--sk-title-text); }
+  .presenter-view .said { font-size: 24px; line-height: 1.45; }
+  .presenter-view .said strong { font-weight: 400; color: var(--sk-rust-text); }
+  .presenter-view .next { color: var(--muted); font-size: 20px; margin-top: auto; }
   pre {
     background: var(--code-bg); border: 1.5px solid color-mix(in oklab, var(--sk-ink) 25%, var(--code-bg)); border-radius: 10px;
     padding: clamp(6px, 1.2vh, 10px) 13px; font-family: var(--mono); font-size: clamp(10.5px, min(1.02vw, 1.8vh), 13px); color: var(--sk-ink);
@@ -202,7 +231,7 @@
     .screen { zoom: 1.25; height: 80vh; }
   }
   @media (max-width: 760px) {
-    .cols, .cols.three { grid-template-columns: 1fr; gap: 14px; }
+    .cols, .cols.three, .start .paths, .start .then { grid-template-columns: 1fr; gap: 14px; }
       .cols.three .card { margin-bottom: 0; }
     #intro .cols { align-content: start; }
     #intro .card { padding: 14px 17px; }
@@ -231,41 +260,46 @@
     <h1>Start here</h1>
   </header>
 
-  <div class="cols">
-    <div>
-      <div class="card">
-        <h3>1 · Clone it and run setup</h3>
-        <pre><span class="c"># Node 24 or later, git, and Codex, Claude Code or Pi</span>
-git clone https://github.com/lean-software-production/coding-agent-tutorial
-cd coding-agent-tutorial
-bin/setup</pre>
-      </div>
-
-      <div class="card hero">
-        <h3>2 · Paste the OpenRouter key</h3>
-        <p><code>bin/setup</code> asks for a key. <b style="color:var(--accent)">Today's shared key is in the session chat.</b> Setup checks it and saves it to the gitignored <code>.env</code>.</p>
-        <p>Rather use your own? Make one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>.</p>
-      </div>
-
-      <div class="card">
-        <h3>3 · Open your coding agent here and say</h3>
-        <pre><span class="you">coach me</span></pre>
-      </div>
+  <div class="paths">
+    <div class="card path">
+      <h3>On your laptop</h3>
+      <ol>
+        <li>Install Node 24 or later, git, and Codex, Claude Code or Pi.</li>
+        <li>Clone the repo, or fork it and clone your fork.
+          <pre>git clone https://github.com/lean-software-production/coding-agent-tutorial
+cd coding-agent-tutorial</pre></li>
+        <li>Run <code>bin/setup</code> and paste the key.</li>
+      </ol>
     </div>
 
-    <div>
-      <div class="card" style="text-align: center">
-        <h3>The repo</h3>
-        <img class="qr" src="art/qr-code.png" alt="QR code linking to the workshop repository" width="300" height="300">
-        <p class="qr-url">github.com/lean-software-production/coding-agent-tutorial</p>
-      </div>
+    <div class="or">or</div>
 
-      <div class="card">
-        <h3>Laptop fighting you? Use Codespaces</h3>
-        <p>On GitHub: <b>Code → Codespaces → Create codespace on main</b>. Node and the coding agents are installed. Run <code>bin/setup</code> there, and paste the key when it asks.</p>
-      </div>
+    <div class="card path">
+      <h3>In a Codespace</h3>
+      <ol>
+        <li>Fork the repo on GitHub.</li>
+        <li>On your fork: <b>Code → Codespaces → Create codespace on main</b>. Node and the coding agents are already installed.</li>
+        <li>Run <code>bin/setup</code> in its terminal, and paste the key.</li>
+      </ol>
     </div>
   </div>
+
+  <div class="then">
+    <div class="card hero">
+      <h3>The key</h3>
+      <p><b>Today's shared OpenRouter key is in the chat.</b> Setup checks it and saves it to the gitignored <code>.env</code>. Rather use your own? <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a></p>
+    </div>
+    <div class="card">
+      <h3>Then, either way</h3>
+      <p>Open your coding agent in the repo and say</p>
+      <pre><span class="you">coach me</span></pre>
+    </div>
+    <div class="card repo">
+      <img class="qr" src="art/qr-code.png" alt="QR code linking to the workshop repository" width="300" height="300">
+      <p class="qr-url">github.com/lean-software-production/<br>coding-agent-tutorial</p>
+    </div>
+  </div>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Up while people arrive. Post the OpenRouter key in the chat.</aside>
 </section>
 
 <!-- 1 ─ about us -->
@@ -306,6 +340,7 @@ bin/setup</pre>
       <p class="contact"><a href="https://linktr.ee/diamanteTechCoaching" target="_blank" rel="noopener noreferrer">linktr.ee/diamanteTechCoaching</a> · <a href="mailto:steven@diamantetechcoaching.com">steven@diamantetechcoaching.com</a></p>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Matt, then Steven.</aside>
 </section>
 
 <!-- 2 ─ connect -->
@@ -323,6 +358,7 @@ bin/setup</pre>
       <h3>What's the difference between a model and a harness?</h3>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Breakout rooms, two questions.</aside>
 </section>
 
 <!-- 3 ─ what today is -->
@@ -332,7 +368,7 @@ bin/setup</pre>
   <p class="sub">Fifteen lessons, and an agent that writes code you did not write.</p>
 
   <div class="cols three">
-    <div class="card">
+    <div class="card" data-step="1" data-cue="pop">
       <h3>We are</h3>
       <ul>
         <li><b>Building a coding agent</b>, with the help of a coding agent.</li>
@@ -341,7 +377,7 @@ bin/setup</pre>
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card" data-step="2" data-cue="pop">
       <h3>We are not</h3>
       <ul>
         <li>Building the next great coding agent. <em>(well, maybe?)</em></li>
@@ -350,7 +386,7 @@ bin/setup</pre>
       </ul>
     </div>
 
-    <div class="card hero">
+    <div class="card hero" data-step="3" data-cue="pop">
       <h3>Why</h3>
       <ul>
         <li><b>Demystify it.</b> Every moving part, in code you can read.</li>
@@ -359,6 +395,7 @@ bin/setup</pre>
       </ul>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Three presses: We are, We are not, Why.</aside>
 </section>
 
 <!-- 4 ─ all the lessons -->
@@ -374,6 +411,7 @@ bin/setup</pre>
       <tr><td class="n">2</td><td class="slug">stateless-agent-loop</td><td>prompt, reply, repeat</td><td class="hurt">it forgets everything you said</td></tr>
       <tr><td class="n">3</td><td class="slug">stateful-agent-loop</td><td>keep the messages, resend them</td><td class="hurt">it can't see your code</td></tr>
       <tr><td class="n">4</td><td class="slug">basic-read-file-tool</td><td>a tool: schema, call, result</td><td class="hurt">ask for two files, one is dropped</td></tr>
+      <tr class="pause"><td class="n">·</td><td class="slug">break</td><td></td><td></td></tr>
       <tr><td class="n">5</td><td class="slug">observability</td><td>a log of every request</td><td class="hurt">now you can <em>watch</em> it drop one</td></tr>
       <tr><td class="n">6</td><td class="slug">multiple-tool-calls</td><td>run every call in the batch</td><td class="hurt">it stops after one round of tools</td></tr>
       <tr><td class="n">7</td><td class="slug">tool-call-loop</td><td>keep going until it answers</td><td class="hurt">it can read your code, not change it</td></tr>
@@ -387,8 +425,10 @@ bin/setup</pre>
       <tr><td class="n">14</td><td class="slug">skills</td><td>instructions loaded when needed</td><td class="hurt">one big read fills its context, and every later question pays for it</td></tr>
       <tr><td class="n">15</td><td class="slug">subagents</td><td>an agent that can forget</td><td class="hurt">a long session still fills up: compaction and clearing are next</td></tr>
       <tr class="finale"><td class="n">▶</td><td class="slug">kata, part two</td><td>strikes, the tenth frame, and a reviewer</td><td class="hurt">does it catch what the tests miss?</td></tr>
+      <tr class="pause"><td class="n">·</td><td class="slug">retro</td><td>what worked, and what to change</td><td></td></tr>
     </tbody>
   </table>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Break at 16:25, after lesson 4. Lessons 1–10 and kata part one by 17:55. 15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.</aside>
 </section>
 
 <!-- 5 ─ coach mode -->
@@ -428,6 +468,7 @@ npm run build             <span class="c"># the types</span></pre>
       </div>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Ends at 15:30: everyone opens their agent and says “coach me”.</aside>
 </section>
 
 <!-- 6 ─ the agentic loop -->
@@ -437,43 +478,58 @@ npm run build             <span class="c"># the types</span></pre>
   <p class="sub">The model only turns text into text. The harness is your code: a while loop around one HTTP call that keeps the conversation.</p>
 
   <figure>
-    <svg viewBox="0 0 1100 350" role="img" aria-label="The harness, your code, holds your terminal and a messages array. You type a question; the harness appends it to messages and posts the whole array to the model. The model's reply is appended to the same array and printed. The array holds: user What is the capital of France, assistant Paris, user And Germany, assistant Berlin. Then the loop waits for your next message.">
-      <rect x="16" y="34" width="712" height="300" rx="18" fill="#EAF0EA" stroke="#039695" stroke-width="2.5" stroke-dasharray="9 7"/>
+    <svg viewBox="0 0 1100 370" role="img" aria-label="The harness, your code, holds your terminal and a messages array. You ask What is the capital of France; the harness appends it to messages and posts the whole array to the model. The reply, Paris, is appended to the same array and printed. You ask And Germany; the whole array, now four messages, is posted again, and the reply Berlin is appended and printed. Then the loop waits for your next message.">
+      <rect x="16" y="34" width="712" height="320" rx="18" fill="#EAF0EA" stroke="#039695" stroke-width="2.5" stroke-dasharray="9 7"/>
       <text x="40" y="24" font-size="19" fill="#094854">THE HARNESS · your code</text>
 
-      <rect x="44" y="104" width="250" height="150" rx="12" fill="#FCF9F3" stroke="#2A2724" stroke-width="2.2"/>
-      <text x="169" y="136" text-anchor="middle" font-size="19" fill="#2A2724">Your terminal</text>
-      <text x="62" y="174" font-size="15.5" fill="#2A2724">You: And Germany?</text>
-      <text x="62" y="206" font-size="15.5" fill="#2A2724">Berlin.</text>
-      <text x="62" y="238" font-size="15.5" fill="#2A2724">You: ▍</text>
+      <rect x="40" y="70" width="270" height="226" rx="12" fill="#FCF9F3" stroke="#2A2724" stroke-width="2.2"/>
+      <text x="175" y="100" text-anchor="middle" font-size="19" fill="#2A2724">Your terminal</text>
 
-      <rect x="420" y="66" width="282" height="228" rx="12" fill="#FCF9F3" stroke="#2A2724" stroke-width="2.2"/>
+      <rect x="420" y="66" width="282" height="252" rx="12" fill="#FCF9F3" stroke="#2A2724" stroke-width="2.2"/>
       <text x="561" y="98" text-anchor="middle" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages[ ]</text>
-      <text x="440" y="136" font-size="15" fill="#2A2724">user: What is the capital of France?</text>
-      <text x="440" y="166" font-size="15" fill="#964E34">assistant: Paris.</text>
-      <text x="440" y="196" font-size="15" fill="#2A2724">user: And Germany?</text>
-      <text x="440" y="226" font-size="15" fill="#964E34">assistant: Berlin.</text>
-      <text x="561" y="272" text-anchor="middle" font-size="14.5" fill="#094854">this array is the memory</text>
 
-      <path d="M294 150 L410 150" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="352" y="138" text-anchor="middle" font-size="14.5" fill="#2A2724">append</text>
-      <path d="M420 212 L304 212" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="362" y="236" text-anchor="middle" font-size="14.5" fill="#2A2724">print</text>
+      <rect x="860" y="128" width="214" height="124" rx="12" fill="#EEF4F5" stroke="#1F78A8" stroke-width="2.6"/>
+      <text x="967" y="182" text-anchor="middle" font-size="22" fill="#2A2724">The model</text>
+      <text x="967" y="208" text-anchor="middle" font-size="15" fill="#2A2724">remembers nothing</text>
+      <text x="967" y="236" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724" opacity=".75">openrouter.ai/api/v1</text>
 
-      <rect x="860" y="118" width="214" height="124" rx="12" fill="#EEF4F5" stroke="#1F78A8" stroke-width="2.6"/>
-      <text x="967" y="172" text-anchor="middle" font-size="22" fill="#2A2724">The model</text>
-      <text x="967" y="202" text-anchor="middle" font-size="15" fill="#2A2724">remembers nothing</text>
+      <g data-step="1" data-cue="fade">
+        <text x="56" y="138" font-size="15.5" fill="#2A2724">You: What is the capital of France?</text>
+        <path d="M310 134 L410 134" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="360" y="122" text-anchor="middle" font-size="14.5" fill="#2A2724">append</text>
+        <text x="440" y="136" font-size="15" fill="#2A2724">user: What is the capital of France?</text>
+      </g>
 
-      <path d="M702 146 L850 146" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="780" y="134" text-anchor="middle" font-size="14.5" fill="#2A2724">POST all of it</text>
-      <path d="M860 214 L712 214" fill="none" stroke="#F76C37" stroke-width="2.8" marker-end="url(#sk-head)"/>
-      <text x="786" y="238" text-anchor="middle" font-size="14.5" fill="#964E34">the reply</text>
+      <g data-step="2" data-cue="fade">
+        <path d="M702 156 L850 156" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="736" y="126" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">POST</text>
+        <text x="736" y="146" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">/chat/completions</text>
+      </g>
 
-      <path d="M120 254 C 120 300, 210 300, 220 262" fill="none" stroke="#039695" stroke-width="2.4" marker-end="url(#sk-head)"/>
-      <text x="240" y="312" font-size="14.5" fill="#094854">…and wait for the next one</text>
+      <g data-step="3" data-cue="fade">
+        <path d="M860 224 L712 224" fill="none" stroke="#F76C37" stroke-width="2.8" marker-end="url(#sk-head)"/>
+        <text x="786" y="248" text-anchor="middle" font-size="14.5" fill="#964E34">the reply</text>
+        <text x="440" y="166" font-size="15" fill="#964E34">assistant: Paris.</text>
+        <path d="M420 172 L320 172" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="368" y="194" text-anchor="middle" font-size="14.5" fill="#2A2724">print</text>
+        <text x="56" y="166" font-size="15.5" fill="#2A2724">Assistant: Paris.</text>
+      </g>
+
+      <g data-step="4" data-cue="fade">
+        <text x="56" y="200" font-size="15.5" fill="#2A2724">You: And Germany?</text>
+        <text x="56" y="228" font-size="15.5" fill="#2A2724">Assistant: Berlin.</text>
+        <text x="56" y="262" font-size="15.5" fill="#2A2724">You: ▍</text>
+        <text x="440" y="196" font-size="15" fill="#2A2724">user: And Germany?</text>
+        <text x="440" y="226" font-size="15" fill="#964E34">assistant: Berlin.</text>
+        <text x="561" y="296" text-anchor="middle" font-size="14.5" fill="#094854">this array is the memory</text>
+        <path d="M120 296 C 120 336, 210 336, 220 304" fill="none" stroke="#039695" stroke-width="2.4" marker-end="url(#sk-head)"/>
+        <text x="240" y="340" font-size="14.5" fill="#094854">…and wait for the next one</text>
+      </g>
     </svg>
-    <figcaption>“And Germany?” only makes sense because <b>every turn re-sends the whole conversation.</b></figcaption>
+    <figcaption>“And Germany?” only makes sense because <b id="resend">every turn re-sends the whole conversation.</b></figcaption>
+    <i data-step="5" data-cue="mark" data-for="#resend" data-mark="underline"></i>
   </figure>
+  <aside class="notes"><strong class="when">⏱ 15:30–15:45 · Lessons 1–2 · 15 min</strong><br><strong class="when">⏱ 15:45–16:05 · Lesson 3 · 20 min</strong><br>Five presses.</aside>
 </section>
 
 <!-- 7 ─ tool calling -->
@@ -501,36 +557,40 @@ npm run build             <span class="c"># the types</span></pre>
       <rect x="246" y="112" width="836" height="300" rx="14" fill="none" stroke="#039695" stroke-width="2" stroke-dasharray="8 6"/>
       <text x="1070" y="400" text-anchor="end" font-size="15" fill="#094854">repeat while it asks for tools</text>
 
-      <g fill="none" stroke-width="2.6" marker-end="url(#sk-head)">
-        <path d="M110 94 L390 94" stroke="#2A2724"/>
-        <path d="M400 150 L710 150" stroke="#2A2724"/>
-        <path d="M720 196 L410 196" stroke="#2A2724"/>
-        <path d="M400 242 L980 242" stroke="#4A7D4B"/>
-        <path d="M990 288 L410 288" stroke="#4A7D4B"/>
-        <path d="M400 334 L710 334" stroke="#2A2724"/>
-        <path d="M720 380 L410 380" stroke="#2A2724"/>
-        <path d="M400 440 L120 440" stroke="#2A2724"/>
+      <g id="ask" data-step="1" data-cue="fade">
+        <path d="M110 94 L390 94" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="250" y="84" text-anchor="middle" font-size="15.5" fill="#2A2724">What is this project called?</text>
+        <path d="M400 150 L710 150" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <circle cx="372" cy="150" r="15" fill="#F76C37"/>
+        <text x="372" y="156" text-anchor="middle" font-size="16" fill="#1B1B1B">1</text>
+        <text x="556" y="140" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages + tools: [read_file]</text>
       </g>
 
-      <text x="250" y="84" text-anchor="middle" font-size="15.5" fill="#2A2724">What is this project called?</text>
+      <g data-step="2" data-cue="fade">
+        <path d="M720 196 L410 196" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="566" y="186" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">read_file("package.json")</text>
+      </g>
 
-      <circle cx="372" cy="150" r="15" fill="#F76C37"/>
-      <text x="372" y="156" text-anchor="middle" font-size="16" fill="#1B1B1B">1</text>
-      <text x="556" y="140" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages + tools: [read_file]</text>
-      <text x="566" y="186" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">read_file("package.json")</text>
+      <g data-step="3" data-cue="fade">
+        <path d="M400 242 L980 242" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="690" y="232" text-anchor="middle" font-size="15.5" fill="#2A2724">the harness runs it, not the model</text>
+        <path d="M990 288 L410 288" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="696" y="278" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">{ "name": "coding-agent-workshop" }</text>
+      </g>
 
-      <text x="690" y="232" text-anchor="middle" font-size="15.5" fill="#2A2724">the harness runs it, not the model</text>
-      <text x="696" y="278" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">{ "name": "coding-agent-workshop" }</text>
-
-      <circle cx="372" cy="334" r="15" fill="#F76C37"/>
-      <text x="372" y="340" text-anchor="middle" font-size="16" fill="#1B1B1B">2</text>
-      <text x="556" y="324" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages + the result</text>
-      <text x="566" y="370" text-anchor="middle" font-size="15.5" fill="#2A2724">It's called coding-agent-workshop.</text>
-
-      <text x="256" y="462" text-anchor="middle" font-size="15.5" fill="#2A2724">prints the answer</text>
+      <g data-step="4" data-cue="fade">
+        <path d="M400 334 L710 334" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <circle cx="372" cy="334" r="15" fill="#F76C37"/>
+        <text x="372" y="340" text-anchor="middle" font-size="16" fill="#1B1B1B">2</text>
+        <text x="556" y="324" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages + the result</text>
+        <path d="M720 380 L410 380" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="566" y="370" text-anchor="middle" font-size="15.5" fill="#2A2724">It's called coding-agent-workshop.</text>
+        <path d="M400 440 L120 440" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+        <text x="256" y="462" text-anchor="middle" font-size="15.5" fill="#2A2724">prints the answer</text>
+      </g>
     </svg>
-    <figcaption>One question from you. <b>Two calls to the model.</b> One tool run, by your code.</figcaption>
   </figure>
+  <aside class="notes"><strong class="when">⏱ 16:05–16:25 · Lesson 4 · 20 min</strong><br><strong class="when">⏱ 16:25–16:35 · Break · 10 min</strong><br><strong class="when">⏱ 16:35–16:50 · Lesson 5 · 15 min</strong><br><strong class="when">⏱ 16:50–17:05 · Lessons 6–7 · 15 min</strong><br><strong class="when">⏱ 17:05–17:20 · Lesson 8 · 15 min</strong><br><strong class="when">⏱ 17:20–17:35 · Lesson 9 · 15 min</strong><br><strong class="when">⏱ 17:35–17:45 · Lesson 10 · 10 min</strong><br><strong class="when">⏱ 17:45–17:55 · Kata, part one · 10 min</strong><br>Four presses.</aside>
 </section>
 
 <!-- 8 ─ guardrails -->
@@ -540,38 +600,36 @@ npm run build             <span class="c"># the types</span></pre>
   <p class="sub">Code that runs before every tool. Claude Code and Codex call it a hook. It isn't a prompt, so the model can't talk its way past it.</p>
 
   <figure>
-    <svg viewBox="0 0 1100 330" role="img" aria-label="The model asks for a tool call: bash rm -rf dist. Before it runs, the hook in your code checks it against the rules and settings.json. Allow: the tool runs. Ask: you answer y or n. Deny: it is refused. Either way, the result or the reason it was refused goes back to the model.">
+    <svg viewBox="0 0 1100 350" role="img" aria-label="The model asks for a tool call: bash rm -rf dist. Before it runs, the hook in your code checks it against the rules and settings.json. Allow: the tool runs. Ask: you answer y or n. Deny: it is refused. Either way, the result or the reason it was refused goes back to the model.">
       <rect x="20" y="96" width="200" height="110" rx="12" fill="#EEF4F5" stroke="#1F78A8" stroke-width="2.6"/>
       <text x="120" y="146" text-anchor="middle" font-size="22" fill="#2A2724">The model</text>
       <text x="120" y="176" text-anchor="middle" font-size="15" fill="#2A2724">asks for a tool</text>
 
-      <path d="M220 130 L392 130" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="306" y="118" text-anchor="middle" font-size="13.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">bash("rm -rf dist")</text>
+      <path d="M220 151 L392 151" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      <text x="306" y="136" text-anchor="middle" font-size="13.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">bash("rm -rf dist")</text>
 
-      <rect x="400" y="70" width="270" height="162" rx="14" fill="#FEEDE3" stroke="#F76C37" stroke-width="3"/>
-      <text x="535" y="108" text-anchor="middle" font-size="24" fill="#2A2724">The hook</text>
-      <text x="535" y="140" text-anchor="middle" font-size="15.5" fill="#2A2724">your code, before every tool</text>
-      <text x="535" y="172" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">rules + settings.json</text>
-      <text x="535" y="206" text-anchor="middle" font-size="15.5" fill="#964E34">the model can't turn it off</text>
+      <rect x="400" y="26" width="270" height="250" rx="14" fill="#FEEDE3" stroke="#F76C37" stroke-width="3"/>
+      <text x="535" y="96" text-anchor="middle" font-size="24" fill="#2A2724">The hook</text>
+      <text x="535" y="130" text-anchor="middle" font-size="15.5" fill="#2A2724">your code, before every tool</text>
+      <text x="535" y="166" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">rules + settings.json</text>
+      <text x="535" y="208" text-anchor="middle" font-size="15.5" fill="#964E34">the model can't turn it off</text>
 
-      <g fill="none" stroke-width="2.6" marker-end="url(#sk-head)">
-        <path d="M670 110 C 730 110, 740 52, 820 52" stroke="#4A7D4B"/>
-        <path d="M670 150 L820 150" stroke="#EEA306"/>
-        <path d="M670 190 C 730 190, 740 248, 820 248" stroke="#F76C37"/>
-      </g>
-      <text x="726" y="78" font-size="15" fill="#2A2724">allow</text>
-      <text x="730" y="142" font-size="15" fill="#2A2724">ask</text>
-      <text x="726" y="238" font-size="15" fill="#2A2724">deny</text>
+      <path d="M670 52 L818 52" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      <path d="M670 151 L818 151" fill="none" stroke="#EEA306" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      <path d="M670 250 L818 250" fill="none" stroke="#F76C37" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      <text x="744" y="40" text-anchor="middle" font-size="15" fill="#2A2724">allow</text>
+      <text x="744" y="139" text-anchor="middle" font-size="15" fill="#2A2724">ask</text>
+      <text x="744" y="238" text-anchor="middle" font-size="15" fill="#2A2724">deny</text>
 
       <rect x="828" y="26" width="250" height="52" rx="10" fill="#EDF1EA" stroke="#4A7D4B" stroke-width="2.4"/>
       <text x="953" y="58" text-anchor="middle" font-size="17" fill="#2A2724">the tool runs</text>
-      <rect x="828" y="124" width="250" height="52" rx="10" fill="#FAEED3" stroke="#EEA306" stroke-width="2.4"/>
-      <text x="953" y="156" text-anchor="middle" font-size="17" fill="#2A2724">you answer y / N</text>
-      <rect x="828" y="222" width="250" height="52" rx="10" fill="#FEEDE3" stroke="#F76C37" stroke-width="2.4"/>
-      <text x="953" y="254" text-anchor="middle" font-size="17" fill="#2A2724">refused, with the reason</text>
+      <rect x="828" y="125" width="250" height="52" rx="10" fill="#FAEED3" stroke="#EEA306" stroke-width="2.4"/>
+      <text x="953" y="157" text-anchor="middle" font-size="17" fill="#2A2724">you answer y / N</text>
+      <rect x="828" y="224" width="250" height="52" rx="10" fill="#FEEDE3" stroke="#F76C37" stroke-width="2.4"/>
+      <text x="953" y="256" text-anchor="middle" font-size="17" fill="#2A2724">refused, with the reason</text>
 
-      <path d="M953 274 L953 312 L120 312 L120 216" fill="none" stroke="#2A2724" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#sk-head)"/>
-      <text x="536" y="304" text-anchor="middle" font-size="15" fill="#2A2724">a result or a refusal goes back as an ordinary tool result</text>
+      <path d="M953 276 L953 306 L120 306 L120 216" fill="none" stroke="#2A2724" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#sk-head)"/>
+      <text x="536" y="334" text-anchor="middle" font-size="15" fill="#2A2724">a result or a refusal goes back as an ordinary tool result</text>
     </svg>
   </figure>
 
@@ -587,13 +645,14 @@ npm run build             <span class="c"># the types</span></pre>
       <p><code>find -delete</code> never says <code>rm</code>. The real boundary is a sandbox.</p>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ 17:55–18:10, if time · Lesson 12</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.</aside>
 </section>
 
 <!-- 9 ─ skills -->
 <section class="screen">
   <div class="eyebrow">Lesson 14 · skills</div>
   <h1>Instructions it loads when it needs them</h1>
-  <p class="sub">A folder with a <code>SKILL.md</code>. The description is a billboard; the rest is read only if the billboard works.</p>
+  <p class="sub">A folder with a <code>SKILL.md</code>. The description is a billboard; the body loads only when it's needed.</p>
 
   <div class="cols">
     <div>
@@ -608,21 +667,16 @@ npm run build             <span class="c"># the types</span></pre>
 1. Write one failing test. Run it and read why it fails.
 2. Write the least code that passes. Run it again.
 3. Tidy up while the test stays green.</pre>
-        <p><b>name</b> and <b>description</b> are required. Optional: <code>license</code>, <code>compatibility</code>, <code>metadata</code>, <code>allowed-tools</code>.</p>
       </div>
     </div>
 
     <div>
-      <div class="step"><div class="num">1</div><div class="body"><b>Always: name and description</b><span>In the system message, for every skill.</span></div></div>
-      <div class="step"><div class="num">2</div><div class="body"><b>When it fits: the instructions</b><span>The model calls <code>skill("tdd")</code> and your code returns the file.</span></div></div>
-      <div class="step"><div class="num">3</div><div class="body"><b>If they ask: the files beside it</b><span>Scripts, references and templates, read with the tools it already has.</span></div></div>
-      <div class="card hero">
-        <h3>Where this came from</h3>
-        <p>Commands already listed a description and loaded the body when called. Skills made that a portable standard.</p>
-        <p><b>16 Oct 2025:</b> Anthropic announces Agent Skills. <b>18 Dec 2025:</b> it publishes them as an open standard, <a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>.</p>
-      </div>
+      <div class="step"><div class="num">1</div><div class="body"><b>Always: every skill's name and description, in the system message</b></div></div>
+      <div class="step"><div class="num">2</div><div class="body"><b>When it fits: the model calls <code>skill("tdd")</code> and gets the body</b></div></div>
+      <div class="step"><div class="num">3</div><div class="body"><b>If it needs more: the scripts and files beside it</b></div></div>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 14</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.</aside>
 </section>
 
 <!-- 10 ─ main alone -->
@@ -649,8 +703,10 @@ npm run build             <span class="c"># the types</span></pre>
       <text x="850" y="200" font-size="26" fill="#964E34">↓</text>
       <text x="850" y="298" font-size="22" font-weight="700" fill="#964E34">9834 tokens</text>
     </svg>
-    <figcaption>Then “What is the capital of France?” costs <b>9834 prompt tokens</b>. Measured, in <code>agent.log</code>.</figcaption>
+    <figcaption>Then “What is the capital of France?” costs <b id="big-prompt">9834 prompt tokens</b>. Measured, in <code>agent.log</code>.</figcaption>
+    <i data-step="1" data-cue="mark" data-for="#big-prompt" data-mark="underline"></i>
   </figure>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br>One press underlines the 9834 tokens.</aside>
 </section>
 
 <!-- 11 ─ one subagent -->
@@ -689,6 +745,7 @@ npm run build             <span class="c"># the types</span></pre>
     </svg>
     <figcaption>Same task, same question about France: <b>9834 → 1736 prompt tokens</b> in the main conversation.</figcaption>
   </figure>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br></aside>
 </section>
 
 <!-- 12 ─ three subagents -->
@@ -727,6 +784,7 @@ npm run build             <span class="c"># the types</span></pre>
     </svg>
     <figcaption>Lesson 15 runs them one after another: about a minute. <b>Running them at the same time is the stretch.</b></figcaption>
   </figure>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br></aside>
 </section>
 
 <!-- 13 ─ takeaways -->
@@ -737,20 +795,26 @@ npm run build             <span class="c"># the types</span></pre>
 
   <div class="cols">
     <div>
-      <div class="step"><div class="num">1</div><div class="body"><b>An agent is a model plus a harness</b><span>The harness is a while loop around one HTTP call: keep the messages, post them, append what comes back.</span></div></div>
-      <div class="step"><div class="num">2</div><div class="body"><b>The model is stateless; the array <i>is</i> the memory</b><span>Every turn re-sends the whole conversation, so what you put in it is the design.</span></div></div>
-      <div class="step"><div class="num">3</div><div class="body"><b>The model never runs a tool. You do.</b><span>Which is why a rule in code holds and a rule in a prompt might not.</span></div></div>
-      <div class="step"><div class="num">4</div><div class="body"><b>Three tools is a coding agent</b><span><code>read_file</code>, <code>edit_file</code>, <code>bash</code>. Skills and subagents are two more, with the same shape.</span></div></div>
-      <div class="step"><div class="num">5</div><div class="body"><b>Project instructions, skills and subagents manage one thing</b><span>What is in the conversation, and when.</span></div></div>
+      <div class="step" data-step="1"><div class="num">1</div><div class="body"><b>An agent is a model plus a harness</b></div></div>
+      <div class="step" data-step="2"><div class="num">2</div><div class="body"><b>The model is stateless; the array <i>is</i> the memory</b></div></div>
+      <div class="step" data-step="3"><div class="num">3</div><div class="body"><b>The model never runs a tool. The harness does.</b></div></div>
+      <div class="step" data-step="4"><div class="num">4</div><div class="body"><b>Three tools is a coding agent: <code>read_file</code>, <code>edit_file</code>, <code>bash</code></b></div></div>
     </div>
 
     <div>
+      <div class="clinic sk-ribbon">
+        <img src="https://lean-software-production.github.io/brand/kit/icons/chat.svg" alt="">
+        <div>
+          <span class="sk-kicker">Tomorrow:</span> Agentic Coding Clinic, a Lean Coffee
+          <small>Thu 3 Dec · 3–4pm EST (noon–1pm PST) · free · link in the chat</small>
+        </div>
+      </div>
       <div class="cols">
         <div class="card hero" style="text-align: center">
-          <h3>Tell us how that went</h3>
-          <p>Five questions, about two minutes.</p>
-          <img class="qr" src="art/feedback-qr.png" alt="QR code linking to the workshop feedback form" width="300" height="300">
-          <p class="qr-url"><a href="https://forms.gle/DsVxkrgPUY5YC9Y67" target="_blank" rel="noopener noreferrer">forms.gle/DsVxkrgPUY5YC9Y67</a></p>
+          <h3>Feedback</h3>
+          <p>How did today go? Two minutes on Maven.</p>
+          <img class="qr" src="art/feedback-qr.png" alt="QR code linking to feedback on the workshop's Maven page" width="330" height="330">
+          <p class="qr-url"><a href="https://maven.com/lean-software-production/build-your-own-coding-agent/1/home#9ef4cc" target="_blank" rel="noopener noreferrer">maven.com/lean-software-production</a></p>
         </div>
         <div class="card hero" style="text-align: center">
           <h3>Steven's links</h3>
@@ -761,12 +825,15 @@ npm run build             <span class="c"># the types</span></pre>
       </div>
     </div>
   </div>
+  <aside class="notes"><strong class="when">⏱ 18:10–18:30 · Retro · 20 min · hard stop 18:30</strong><br>Four presses. Point at the feedback QR. Post leansoftware.ai/go/clinic-dec-3-post-1 in the chat.</aside>
 </section>
+
+<div class="presenter-view" aria-live="polite"><div class="clock"></div><div class="now"></div><div class="said"></div><div class="next"></div></div>
 
 <div class="bar">
   <div class="dots" id="dots"></div>
   <span class="title" id="title"></span>
-  <span class="hint">← → to move</span>
+  <span class="hint">← → to move · m for still · s for notes</span>
   <a class="repo" href="https://github.com/lean-software-production/coding-agent-tutorial"><span class="long">github.com/lean-software-production/coding-agent-tutorial</span><span class="short">the repo ↗</span></a>
   <span class="count" id="count"></span>
 </div>
@@ -775,10 +842,13 @@ npm run build             <span class="c"># the types</span></pre>
   const startAgain = document.querySelector('.start').cloneNode(true);
   startAgain.classList.add('again');
   document.getElementById('intro').after(startAgain);
+  startAgain.querySelector('.notes').innerHTML = '<strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Anyone not set up yet catches up now. Codespaces is the way round a laptop that fights back.';
   const screens = Array.from(document.querySelectorAll('.screen'));
   const titles = ['Start here', 'About us', 'Connect', 'What today is', 'Start here', 'The 15 lessons', 'Coach mode', 'Model + harness', 'Agentic tool loop', 'Guardrails', 'Skills', 'Before subagents', 'Agents can be tools', 'Three subagents', 'Takeaways'];
   const dots = document.getElementById('dots');
   let at = 0;
+  const channel = new BroadcastChannel('build-your-own-coding-agent');
+  const isPresenter = new URLSearchParams(location.search).has('presenter');
 
   screens.forEach((_, i) => {
     const b = document.createElement('button');
@@ -788,22 +858,79 @@ npm run build             <span class="c"># the types</span></pre>
     dots.appendChild(b);
   });
 
-  function show(next) {
+  screens.forEach((s) => s.classList.add('sk-layer'));
+  let stages = [];
+
+  function show(next, landOn = 'start') {
     at = Math.max(0, Math.min(screens.length - 1, next));
     screens.forEach((s, i) => s.classList.toggle('on', i === at));
     Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === at));
     document.getElementById('title').textContent = titles[at];
     document.getElementById('count').textContent = (at + 1) + ' / ' + screens.length;
+    const stage = stages[at];
+    if (stage) stage.go(landOn === 'end' ? stage.max : 0, true);
+    if (!isPresenter) channel.postMessage({ at });
+  }
+
+  function forward() {
+    const stage = stages[at];
+    if (stage && stage.cur < stage.max) stage.next(); else show(at + 1);
+  }
+
+  function back() {
+    const stage = stages[at];
+    if (stage && stage.cur > 0) stage.back(); else show(at - 1, 'end');
   }
 
   addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { show(at + 1); e.preventDefault(); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(at - 1); e.preventDefault(); }
+    if (isPresenter) {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') channel.postMessage({ go: 'forward' });
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') channel.postMessage({ go: 'back' });
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { forward(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { back(); e.preventDefault(); }
     if (e.key === 'Home') show(0);
-    if (e.key === 'End') show(screens.length - 1);
+    if (e.key === 'End') show(screens.length - 1, 'end');
+    if (e.key === 'm' && window.SK) SK.setStill(!SK.isStill());
+    if (e.key === 's') window.open('?presenter', 'presenter', 'width=900,height=700');
   });
 
+  function renderPresenter(i) {
+    const view = document.querySelector('.presenter-view');
+    view.querySelector('.now').textContent = (i + 1) + ' / ' + screens.length + ' · ' + titles[i];
+    view.querySelector('.said').innerHTML = screens[i].querySelector('.notes')?.innerHTML || '';
+    view.querySelector('.next').textContent = i + 1 < screens.length ? 'Next: ' + titles[i + 1] : 'Last slide';
+  }
+
+  function tickClock() {
+    const clock = document.querySelector('.presenter-view .clock');
+    clock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' EST';
+  }
+
+  function startPresenter() {
+    document.body.classList.add('presenter');
+    channel.onmessage = (e) => { if ('at' in e.data) renderPresenter(e.data.at); };
+    channel.postMessage({ hello: true });
+    renderPresenter(0);
+    tickClock();
+    setInterval(tickClock, 10000);
+  }
+
+  if (isPresenter) {
+    startPresenter();
+  } else {
+    channel.onmessage = (e) => {
+      if (e.data.hello) channel.postMessage({ at });
+      if (e.data.go === 'forward') forward();
+      if (e.data.go === 'back') back();
+    };
+  }
+
   show(0);
+  addEventListener('DOMContentLoaded', () => {
+    stages = screens.map((s) => s.querySelector('[data-step]') ? SK.stage(s, { keys: false, hash: false }) : null);
+  });
 </script>
 </body>
 </html>
