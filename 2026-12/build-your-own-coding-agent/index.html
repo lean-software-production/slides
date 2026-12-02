@@ -79,7 +79,7 @@
   td { padding: 3px 11px; border-bottom: 1px dashed color-mix(in oklab, var(--sk-line) 30%, var(--sk-page)); }
   tr:last-child td { border-bottom: none; }
   td.n { font-family: var(--sk-font-title); color: var(--sk-teal-text); width: 40px; }
-  td.slug { font-family: var(--mono); font-size: .8em; color: var(--accent-2); white-space: nowrap; }
+  td.slug { font-family: var(--sk-font-body); color: var(--accent-2); white-space: nowrap; }
   td.hurt { color: var(--sk-coral-text); }
   tr.given td { background: color-mix(in oklab, var(--sk-forest) 10%, var(--sk-page)); }
   tr.given td.slug::after { content: " ✓ given"; color: var(--green); font-family: var(--sk-font-body); font-size: 1.1em; }
@@ -128,6 +128,8 @@
   .cols.three .card { margin-bottom: 0; }
   .cols > div { display: flex; flex-direction: column; }
   #map td { padding-top: 1px; padding-bottom: 1px; }
+  #map .map-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  #map .goal { margin: 0 2.4em 0 0; font-size: clamp(15px, min(1.45vw, 2.6vh), 21px); line-height: 1.25; text-align: center; flex: 0 0 auto; }
   #takeaways .card .qr-url { word-break: normal; font-size: clamp(9px, .8vw, 12px); }
   #takeaways .cols .cols { grid-template-columns: 1fr 1fr; gap: 14px; }
   .cols > div > .card:only-child { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -265,7 +267,7 @@
     <div class="card path">
       <h3>On your laptop</h3>
       <ol>
-        <li>Install Node 24 or later, git, and Codex, Claude Code or Pi.</li>
+        <li>Install Node 24 or later, git, and Codex, Claude Code, Pi or any other coding agent.</li>
         <li>Clone the repo, or fork it and clone your fork.
           <pre>git clone https://github.com/lean-software-production/coding-agent-tutorial
 cd coding-agent-tutorial</pre></li>
@@ -401,32 +403,33 @@ cd coding-agent-tutorial</pre></li>
 
 <!-- 4 ─ all the lessons -->
 <section class="screen" id="map">
-  <div class="eyebrow">The map · 15 lessons</div>
-  <h1>Every lesson ends by breaking</h1>
+  <div class="map-head"><div><div class="eyebrow">The map · 15 lessons</div>
+  <h1>Every lesson ends by breaking</h1></div>
+  <p class="goal sk-ribbon">The goal today is to learn,<br>not to finish every lesson.</p></div>
   <p class="sub">Each lesson adds a capability, then hits a wall, and that wall is the next lesson's reason to exist.</p>
 
   <table>
     <thead><tr><th></th><th>Lesson</th><th>What you add</th><th>What still hurts</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td class="slug">single-turn</td><td>one API call, print, exit</td><td class="hurt">you can't ask a follow-up</td></tr>
-      <tr><td class="n">2</td><td class="slug">stateless-agent-loop</td><td>prompt, reply, repeat</td><td class="hurt">it forgets everything you said</td></tr>
-      <tr><td class="n">3</td><td class="slug">stateful-agent-loop</td><td>keep the messages, resend them</td><td class="hurt">it can't see your code</td></tr>
-      <tr><td class="n">4</td><td class="slug">basic-read-file-tool</td><td>a tool: schema, call, result</td><td class="hurt">ask for two files, one is dropped</td></tr>
+      <tr><td class="n">1</td><td class="slug">single turn</td><td>one API call, print, exit</td><td class="hurt">you can't ask a follow-up</td></tr>
+      <tr><td class="n">2</td><td class="slug">stateless agent loop</td><td>prompt, reply, repeat</td><td class="hurt">it forgets everything you said</td></tr>
+      <tr><td class="n">3</td><td class="slug">stateful agent loop</td><td>keep the messages, resend them</td><td class="hurt">it can't see your code</td></tr>
+      <tr><td class="n">4</td><td class="slug">read file tool</td><td>a tool: schema, call, result</td><td class="hurt">ask for two files, one is dropped</td></tr>
       <tr class="pause"><td class="n">·</td><td class="slug">break</td><td></td><td></td></tr>
-      <tr><td class="n">5</td><td class="slug">observability</td><td>a log of every request</td><td class="hurt">now you can <em>watch</em> it drop one</td></tr>
-      <tr><td class="n">6</td><td class="slug">multiple-tool-calls</td><td>run every call in the batch</td><td class="hurt">it stops after one round of tools</td></tr>
-      <tr><td class="n">7</td><td class="slug">tool-call-loop</td><td>keep going until it answers</td><td class="hurt">it can read your code, not change it</td></tr>
-      <tr><td class="n">8</td><td class="slug">edit-file-tool</td><td>exact-match edits</td><td class="hurt">it can't check its own work</td></tr>
-      <tr><td class="n">9</td><td class="slug">bash-tool</td><td>run commands, feed output back</td><td class="hurt">it sees a failure and carries on</td></tr>
-      <tr><td class="n">10</td><td class="slug">coding-system-prompt</td><td>working habits</td><td class="hurt">it only runs in this folder</td></tr>
-      <tr class="finale"><td class="n">▶</td><td class="slug">kata, part one</td><td>open frames and spares</td><td class="hurt">then a break</td></tr>
-      <tr><td class="n">11</td><td class="slug">run-anywhere</td><td>your own command, in any folder</td><td class="hurt">it reads your secrets, and nobody asks you</td></tr>
+      <tr><td class="n">5</td><td class="slug">observability</td><td>a log of every request</td><td class="hurt">it asks for two tools, and only one runs</td></tr>
+      <tr><td class="n">6</td><td class="slug">multiple tool calls</td><td>run every call in the batch</td><td class="hurt">it stops after one round of tools</td></tr>
+      <tr><td class="n">7</td><td class="slug">agentic loop</td><td>keep going until it answers</td><td class="hurt">it can read your code, not change it</td></tr>
+      <tr><td class="n">8</td><td class="slug">edit file tool</td><td>exact-match edits</td><td class="hurt">it can't check its own work</td></tr>
+      <tr><td class="n">9</td><td class="slug">bash tool</td><td>run commands, feed output back</td><td class="hurt">it sees a failure and carries on</td></tr>
+      <tr><td class="n">10</td><td class="slug">coding system prompt</td><td>working habits</td><td class="hurt"></td></tr>
+      <tr class="finale"><td class="n">▶</td><td class="slug">kata, part one</td><td>open frames and spares</td><td class="hurt">it only runs in this project</td></tr>
+      <tr><td class="n">11</td><td class="slug">run anywhere</td><td>your own command, in any folder</td><td class="hurt">it reads your secrets, and nobody asks you</td></tr>
       <tr><td class="n">12</td><td class="slug">guardrails</td><td>a hook: allow, ask or deny risky calls</td><td class="hurt">it doesn't know your project's rules</td></tr>
-      <tr><td class="n">13</td><td class="slug">project-instructions</td><td><code>AGENTS.md</code></td><td class="hurt">every request carries every instruction</td></tr>
+      <tr><td class="n">13</td><td class="slug">ground rules</td><td><code>AGENTS.md</code></td><td class="hurt">every request carries every instruction</td></tr>
       <tr><td class="n">14</td><td class="slug">skills</td><td>instructions loaded when needed</td><td class="hurt">one big read fills its context, and every later question pays for it</td></tr>
       <tr><td class="n">15</td><td class="slug">subagents</td><td>an agent that can forget</td><td class="hurt">a long session still fills up: compaction and clearing are next</td></tr>
       <tr class="finale"><td class="n">▶</td><td class="slug">kata, part two</td><td>strikes, the tenth frame, and a reviewer</td><td class="hurt">does it catch what the tests miss?</td></tr>
-      <tr class="pause"><td class="n">·</td><td class="slug">retro</td><td>what worked, and what to change</td><td></td></tr>
+      <tr class="pause"><td class="n">·</td><td class="slug">retro</td><td>what you learned, what surprised you, what's next</td><td></td></tr>
     </tbody>
   </table>
   <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Break at 16:25, after lesson 4. Lessons 1–10 and kata part one by 17:55. 15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.</aside>
@@ -440,7 +443,7 @@ cd coding-agent-tutorial</pre></li>
 
   <div class="cols">
     <div>
-      <div class="step"><div class="num">1</div><div class="body"><b>Open your agent in the repo and say “coach me”</b><span>Codex, Claude Code or Pi.</span></div></div>
+      <div class="step"><div class="num">1</div><div class="body"><b>Open your agent in the repo and say “coach me”</b><span>Codex, Claude Code, Pi or any other coding agent.</span></div></div>
       <div class="step"><div class="num">2</div><div class="body"><b>It finds your place in the ledger</b><span><code>docs/iterations/README.md</code></span></div></div>
       <div class="step"><div class="num">3</div><div class="body"><b>It shows you one small change at a time</b><span>What the step achieves, then the file, the line and why. It waits for you.</span></div></div>
       <div class="step"><div class="num">4</div><div class="body"><b>You make the change, or say “jfdi”</b><span>“jfdi” and it writes that step for you.</span></div></div>
@@ -745,9 +748,9 @@ npm run build             <span class="c"># the types</span></pre>
     </div>
 
     <div>
-      <div class="step" data-step="2" data-cue="write"><div class="num">1</div><div class="body"><b>Always: every skill's name and description, in the system message</b></div></div>
-      <div class="step" data-step="3" data-cue="write"><div class="num">2</div><div class="body"><b>When it fits: the model calls <code>skill("tdd")</code> and gets the body</b></div></div>
-      <div class="step" data-step="4" data-cue="write"><div class="num">3</div><div class="body"><b>If it needs more: the scripts and files beside it</b></div></div>
+      <div class="step" data-step="2" data-cue="write"><div class="num">1</div><div class="body"><b>At startup, every skill's name and description go in the system message</b></div></div>
+      <div class="step" data-step="3" data-cue="write"><div class="num">2</div><div class="body"><b>When a task matches, the model calls <code>skill("tdd")</code> and gets the body</b></div></div>
+      <div class="step" data-step="4" data-cue="write"><div class="num">3</div><div class="body"><b>If the body points to scripts or files, it reads those too</b></div></div>
     </div>
   </div>
   <aside class="notes"><strong class="when">⏱ If time · Lesson 14</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.<br>Four presses: the file, then the three levels.</aside>
@@ -1017,7 +1020,7 @@ npm run build             <span class="c"># the types</span></pre>
 
   function forward() {
     const stage = stages[at];
-    if (stage && stage.cur < stage.max) stage.next(); else show(at + 1);
+    if (stage && stage.cur < stage.max) stage.next(); else if (at < screens.length - 1) show(at + 1);
   }
 
   function back() {
