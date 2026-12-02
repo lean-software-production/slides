@@ -193,7 +193,13 @@
   .notes { display: none; }
   body.presenter .screen, body.presenter .bar { display: none !important; }
   .presenter-view { display: none; }
-  body.presenter .presenter-view { display: flex; flex-direction: column; gap: 14px; height: 100vh; padding: 28px 36px; overflow-y: auto; }
+  body.presenter .presenter-view { display: grid; grid-template-columns: 1fr 270px; gap: 32px; height: 100vh; padding: 28px 36px; box-sizing: border-box; }
+  .presenter-view .main { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+  .presenter-view .jump { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px dashed var(--sk-line); overflow-y: auto; }
+  .presenter-view .jump button { display: flex; gap: 10px; width: 100%; padding: 5px 8px; border: none; border-radius: 6px; background: none; font: inherit; font-size: 18px; color: var(--sk-text); text-align: left; cursor: pointer; }
+  .presenter-view .jump button:hover { background: var(--sk-track); }
+  .presenter-view .jump button span { min-width: 1.6em; color: var(--muted); text-align: right; }
+  .presenter-view .jump button.on { background: color-mix(in oklab, var(--sk-mustard) 30%, var(--sk-page)); }
   .presenter-view .now { font-family: var(--sk-font-label); color: var(--sk-heading); font-size: 34px; }
   .presenter-view .clock { font-family: var(--sk-font-title); font-size: 40px; color: var(--sk-title-text); }
   .presenter-view .said { font-size: 24px; line-height: 1.45; }
@@ -219,8 +225,9 @@
   }
   .bar .dots { display: flex; gap: 8px; }
   .bar .dot {
-    width: 12px; height: 12px; border-radius: 50%; background: var(--sk-track);
-    border: none; padding: 0; cursor: pointer; filter: url(#sk-wobble);
+    width: 20px; height: 20px; border-radius: 50%; background: var(--sk-track);
+    border: none; padding: 0; cursor: pointer;
+    font-family: var(--sk-font-body); font-size: 11px; line-height: 20px; color: var(--sk-text);
   }
   .bar .dot.on { background: var(--sk-mustard); }
   .bar .title { font-size: 18px; }
@@ -242,6 +249,8 @@
     #intro .card li { margin-bottom: 11px; }
     .screen { padding: 20px 18px 62px; }
   }
+  @media (max-width: 1500px) { .bar .hint { display: none; } }
+  @media (max-width: 1100px) { .bar .repo .long { display: none; } .bar .repo .short { display: inline; } }
   @media (max-width: 900px) {
     .bar { gap: 10px; padding: 0 14px; }
     .bar .title, .bar .hint, .bar .repo .long { display: none; }
@@ -374,31 +383,31 @@ cd coding-agent-tutorial</pre></li>
     <div class="card" data-step="1" data-cue="sketch">
       <h3>We are</h3>
       <ul>
-        <li><b>Building a coding agent</b>, with the help of a coding agent.</li>
-        <li><b>Using no frameworks.</b> No LangChain, no LangGraph, no Mastra.</li>
-        <li><b>Hands-on.</b> Editor and terminal open.</li>
+        <li data-step="1" data-cue="fade"><b>Building a coding agent</b>, with the help of a coding agent.</li>
+        <li data-step="2" data-cue="fade"><b>Using no frameworks.</b> No LangChain, no LangGraph, no Mastra.</li>
+        <li data-step="3" data-cue="fade"><b>Hands-on.</b> Editor and terminal open.</li>
       </ul>
     </div>
 
-    <div class="card" data-step="2" data-cue="sketch">
+    <div class="card" data-step="4" data-cue="sketch">
       <h3>We are not</h3>
       <ul>
-        <li>Building the next great coding agent. <em>(well, maybe?)</em></li>
-        <li>Adding every feature a product would need.</li>
-        <li>Learning about LLM architecture.</li>
+        <li data-step="4" data-cue="fade">Building the next great coding agent. <em>(well, maybe?)</em></li>
+        <li data-step="5" data-cue="fade">Adding every feature a product would need.</li>
+        <li data-step="6" data-cue="fade">Learning about LLM architecture.</li>
       </ul>
     </div>
 
-    <div class="card hero" data-step="3" data-cue="sketch">
+    <div class="card hero" data-step="7" data-cue="sketch">
       <h3>Why</h3>
       <ul>
-        <li><b>Demystify it.</b> Every moving part, in code you can read.</li>
-        <li><b>Learn the skill.</b> Building agents is engineering now.</li>
-        <li><b>Know your tools.</b> You use one every day. See what it does.</li>
+        <li data-step="7" data-cue="fade"><b>Demystify it.</b> Every moving part, in code you can read.</li>
+        <li data-step="8" data-cue="fade"><b>Learn the skill.</b> Building agents is engineering now.</li>
+        <li data-step="9" data-cue="fade"><b>Know your tools.</b> You use one every day. See what it does.</li>
       </ul>
     </div>
   </div>
-  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Three presses: We are, We are not, Why.</aside>
+  <aside class="notes"><strong class="when">⏱ 15:00–15:30 · Intro · 30 min</strong><br>Nine presses: each box arrives with its first bullet, then one bullet per press.</aside>
 </section>
 
 <!-- 4 ─ all the lessons -->
@@ -414,7 +423,7 @@ cd coding-agent-tutorial</pre></li>
       <tr><td class="n">1</td><td class="slug">single turn</td><td>one API call, print, exit</td><td class="hurt">you can't ask a follow-up</td></tr>
       <tr><td class="n">2</td><td class="slug">stateless agent loop</td><td>prompt, reply, repeat</td><td class="hurt">it forgets everything you said</td></tr>
       <tr><td class="n">3</td><td class="slug">stateful agent loop</td><td>keep the messages, resend them</td><td class="hurt">it can't see your code</td></tr>
-      <tr><td class="n">4</td><td class="slug">read file tool</td><td>a tool: schema, call, result</td><td class="hurt">ask for two files, one is dropped</td></tr>
+      <tr><td class="n">4</td><td class="slug">read file tool</td><td>a tool: schema, call, result</td><td class="hurt">you can't see which file it read, only the answer</td></tr>
       <tr class="pause"><td class="n">·</td><td class="slug">break</td><td></td><td></td></tr>
       <tr><td class="n">5</td><td class="slug">observability</td><td>a log of every request</td><td class="hurt">it asks for two tools, and only one runs</td></tr>
       <tr><td class="n">6</td><td class="slug">parallel tool calls</td><td>run every call in the batch</td><td class="hurt">it stops after one round of tools</td></tr>
@@ -426,8 +435,8 @@ cd coding-agent-tutorial</pre></li>
       <tr><td class="n">11</td><td class="slug">run anywhere</td><td>your own command, in any folder</td><td class="hurt">it could delete your whole project</td></tr>
       <tr><td class="n">12</td><td class="slug">guardrails</td><td>a hook: allow, ask or deny risky calls</td><td class="hurt">it doesn't know your project's rules</td></tr>
       <tr><td class="n">13</td><td class="slug">ground rules</td><td><code>AGENTS.md</code></td><td class="hurt">every request carries every instruction</td></tr>
-      <tr><td class="n">14</td><td class="slug">skills</td><td>instructions loaded when needed</td><td class="hurt">one big read fills its context, and every later question pays for it</td></tr>
-      <tr><td class="n">15</td><td class="slug">subagents</td><td>an agent that can forget</td><td class="hurt">a long session still fills up: compaction and clearing are next</td></tr>
+      <tr><td class="n">14</td><td class="slug">skills</td><td>instructions loaded when needed</td><td class="hurt">one big read fills its context</td></tr>
+      <tr><td class="n">15</td><td class="slug">subagents</td><td>an agent that can forget</td><td class="hurt">no way to compact or clear a session</td></tr>
       <tr class="finale"><td class="n">▶</td><td class="slug">kata, part two</td><td>strikes, the tenth frame, and a reviewer</td><td class="hurt"></td></tr>
       <tr class="pause"><td class="n">·</td><td class="slug">retro</td><td>what you learned, what surprised you, what's next</td><td></td></tr>
     </tbody>
@@ -974,7 +983,7 @@ npm run build             <span class="c"># the types</span></pre>
   <aside class="notes"><strong class="when">⏱ 18:10–18:30 · Retro · 20 min · hard stop 18:30</strong><br>Four presses. Point at the feedback QR. Post leansoftware.ai/go/clinic-dec-3-post-1 in the chat.</aside>
 </section>
 
-<div class="presenter-view" aria-live="polite"><div class="clock"></div><div class="now"></div><div class="said"></div><div class="next"></div></div>
+<div class="presenter-view"><div class="main" aria-live="polite"><div class="clock"></div><div class="now"></div><div class="said"></div><div class="next"></div></div><ol class="jump" aria-label="Go to slide"></ol></div>
 
 <div class="bar">
   <div class="dots" id="dots"></div>
@@ -999,6 +1008,8 @@ npm run build             <span class="c"># the types</span></pre>
   screens.forEach((_, i) => {
     const b = document.createElement('button');
     b.className = 'dot';
+    b.textContent = i + 1;
+    b.title = (i + 1) + ' · ' + titles[i];
     b.setAttribute('aria-label', 'Go to ' + titles[i]);
     b.addEventListener('click', () => show(i));
     dots.appendChild(b);
@@ -1047,6 +1058,19 @@ npm run build             <span class="c"># the types</span></pre>
     view.querySelector('.now').textContent = (i + 1) + ' / ' + screens.length + ' · ' + titles[i];
     view.querySelector('.said').innerHTML = screens[i].querySelector('.notes')?.innerHTML || '';
     view.querySelector('.next').textContent = i + 1 < screens.length ? 'Next: ' + titles[i + 1] : 'Last slide';
+    view.querySelectorAll('.jump button').forEach((b, j) => b.classList.toggle('on', j === i));
+  }
+
+  function buildJumpList() {
+    const list = document.querySelector('.presenter-view .jump');
+    titles.forEach((title, i) => {
+      const item = document.createElement('li');
+      const b = document.createElement('button');
+      b.innerHTML = '<span>' + (i + 1) + '</span>' + title;
+      b.addEventListener('click', () => channel.postMessage({ goto: i }));
+      item.appendChild(b);
+      list.appendChild(item);
+    });
   }
 
   function tickClock() {
@@ -1056,6 +1080,7 @@ npm run build             <span class="c"># the types</span></pre>
 
   function startPresenter() {
     document.body.classList.add('presenter');
+    buildJumpList();
     channel.onmessage = (e) => { if ('at' in e.data) renderPresenter(e.data.at); };
     channel.postMessage({ hello: true });
     renderPresenter(0);
@@ -1070,6 +1095,7 @@ npm run build             <span class="c"># the types</span></pre>
       if (e.data.hello) channel.postMessage({ at });
       if (e.data.go === 'forward') forward();
       if (e.data.go === 'back') back();
+      if ('goto' in e.data) show(e.data.goto);
     };
   }
 
