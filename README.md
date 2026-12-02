@@ -1,6 +1,6 @@
 # Lean Software Production slides
 
-Browse the [slides site](https://lean-software-production.github.io/slides/) for lightning lessons, live sessions and self-paced course videos. Each live session and video includes its instructor storyboard.
+Browse the [slides site](https://lean-software-production.github.io/slides/) for lightning lessons, workshops, live sessions and self-paced course videos. Each live session and video includes its instructor storyboard.
 
 ## Lightning lessons
 
@@ -10,6 +10,12 @@ Browse the [slides site](https://lean-software-production.github.io/slides/) for
 | The recs files · October 2026 | [Open slides](https://lean-software-production.github.io/slides/2026-10/the-recs-files/) |
 | Agentic Coding Clinic: what's next · November 2026 | [Open slides](https://lean-software-production.github.io/slides/2026-11/agentic-coding-clinic/) |
 | Three Big Brains · November 2026 | [Open slides](https://lean-software-production.github.io/slides/2026-11/three-big-brains/) · [Open storyboard](https://lean-software-production.github.io/slides/2026-11/three-big-brains/storyboard.html) |
+
+## Workshops
+
+| Workshop | Slides | Storyboard |
+| --- | --- | --- |
+| Build Your Own Coding Agent · December 2026 | [Open slides](https://lean-software-production.github.io/slides/2026-12/build-your-own-coding-agent/) | [Open storyboard](https://lean-software-production.github.io/slides/2026-12/build-your-own-coding-agent/storyboard.html) |
 
 ## Self-paced course
 
