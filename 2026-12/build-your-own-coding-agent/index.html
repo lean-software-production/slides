@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build a Coding Agent — Screens</title>
+<title>Build a Coding Agent: Screens</title>
 <link rel="icon" type="image/svg+xml" href="art/favicon.svg">
 <link rel="stylesheet" href="https://lean-software-production.github.io/brand/kit/sketchbook.css">
 <script src="https://lean-software-production.github.io/brand/kit/sketchbook.js" defer></script>
@@ -63,6 +63,7 @@
   figure svg { width: 100%; max-height: 66vh; height: auto; display: block; color: var(--sk-ink); }
   figure svg text:not([font-family]) { font-family: var(--sk-font-body); font-size-adjust: .52; }
   figure svg :is(rect, line, path, circle) { filter: url(#sk-wobble-line); }
+  figure svg [data-cue=pop] { transform-box: fill-box; --sk-origin: 50% 50%; }
   figcaption {
     margin-top: 12px; font-size: clamp(16px, 1.55vw, 21px);
     text-align: center; max-width: 90ch; margin-left: auto; margin-right: auto;
@@ -319,7 +320,7 @@ cd coding-agent-tutorial</pre></li>
       <ul>
         <li><b>Co-founded Cucumber</b> in 2008 and co-wrote <em>The Cucumber Book</em>.</li>
         <li><b>Invented Example Mapping</b>, and has spent fifteen years helping teams talk about what they are building before they build it.</li>
-        <li><b>Now a strategic and technical coach</b> — sharing deep experience using LLMs to build quality software.</li>
+        <li><b>Now a strategic and technical coach</b>, sharing deep experience using LLMs to build quality software.</li>
       </ul>
       <p class="contact"><a href="https://mattwynne.net/contact" target="_blank" rel="noopener noreferrer">mattwynne.net/contact</a> · <a href="mailto:matt@leansoftware.ai">matt@leansoftware.ai</a></p>
     </div>
@@ -333,7 +334,7 @@ cd coding-agent-tutorial</pre></li>
         </div>
       </div>
       <ul>
-        <li><b>Technical coach</b> — TDD, refactoring, pairing and ensemble programming, on real code with real teams.</li>
+        <li><b>Technical coach</b>: TDD, refactoring, pairing and ensemble programming, on real code with real teams.</li>
         <li><b>Ships production software with Claude Code daily</b>, and is an Anthropic certified architect.</li>
         <li><b>Speaks on code quality and coding agents</b>: agents give you speed, craftsmanship gives you confidence.</li>
       </ul>
@@ -368,7 +369,7 @@ cd coding-agent-tutorial</pre></li>
   <p class="sub">Fifteen lessons, and an agent that writes code you did not write.</p>
 
   <div class="cols three">
-    <div class="card" data-step="1" data-cue="pop">
+    <div class="card" data-step="1" data-cue="sketch">
       <h3>We are</h3>
       <ul>
         <li><b>Building a coding agent</b>, with the help of a coding agent.</li>
@@ -377,7 +378,7 @@ cd coding-agent-tutorial</pre></li>
       </ul>
     </div>
 
-    <div class="card" data-step="2" data-cue="pop">
+    <div class="card" data-step="2" data-cue="sketch">
       <h3>We are not</h3>
       <ul>
         <li>Building the next great coding agent. <em>(well, maybe?)</em></li>
@@ -386,7 +387,7 @@ cd coding-agent-tutorial</pre></li>
       </ul>
     </div>
 
-    <div class="card hero" data-step="3" data-cue="pop">
+    <div class="card hero" data-step="3" data-cue="sketch">
       <h3>Why</h3>
       <ul>
         <li><b>Demystify it.</b> Every moving part, in code you can read.</li>
@@ -493,36 +494,62 @@ npm run build             <span class="c"># the types</span></pre>
       <text x="967" y="208" text-anchor="middle" font-size="15" fill="#2A2724">remembers nothing</text>
       <text x="967" y="236" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724" opacity=".75">openrouter.ai/api/v1</text>
 
-      <g data-step="1" data-cue="fade">
+      <g data-step="1" data-cue="write">
         <text x="56" y="138" font-size="15.5" fill="#2A2724">You: What is the capital of France?</text>
+      </g>
+      <g data-step="1" data-cue="draw" data-delay="500" data-ms="450">
         <path d="M310 134 L410 134" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="600">
         <text x="360" y="122" text-anchor="middle" font-size="14.5" fill="#2A2724">append</text>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="950">
         <text x="440" y="136" font-size="15" fill="#2A2724">user: What is the capital of France?</text>
       </g>
 
-      <g data-step="2" data-cue="fade">
+      <g data-step="2" data-cue="draw" data-ms="550">
         <path d="M702 156 L850 156" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="200">
         <text x="736" y="126" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">POST</text>
         <text x="736" y="146" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">/chat/completions</text>
       </g>
 
-      <g data-step="3" data-cue="fade">
+      <g data-step="3" data-cue="draw" data-ms="550">
         <path d="M860 224 L712 224" fill="none" stroke="#F76C37" stroke-width="2.8" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="200">
         <text x="786" y="248" text-anchor="middle" font-size="14.5" fill="#964E34">the reply</text>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="550">
         <text x="440" y="166" font-size="15" fill="#964E34">assistant: Paris.</text>
+      </g>
+      <g data-step="3" data-cue="draw" data-delay="950" data-ms="450">
         <path d="M420 172 L320 172" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="1050">
         <text x="368" y="194" text-anchor="middle" font-size="14.5" fill="#2A2724">print</text>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="1400">
         <text x="56" y="166" font-size="15.5" fill="#2A2724">Assistant: Paris.</text>
       </g>
 
-      <g data-step="4" data-cue="fade">
+      <g data-step="4" data-cue="write">
         <text x="56" y="200" font-size="15.5" fill="#2A2724">You: And Germany?</text>
-        <text x="56" y="228" font-size="15.5" fill="#2A2724">Assistant: Berlin.</text>
-        <text x="56" y="262" font-size="15.5" fill="#2A2724">You: ▍</text>
         <text x="440" y="196" font-size="15" fill="#2A2724">user: And Germany?</text>
+      </g>
+      <g data-step="4" data-cue="write" data-delay="450">
+        <text x="56" y="228" font-size="15.5" fill="#2A2724">Assistant: Berlin.</text>
         <text x="440" y="226" font-size="15" fill="#964E34">assistant: Berlin.</text>
+      </g>
+      <g data-step="4" data-cue="write" data-delay="900">
         <text x="561" y="296" text-anchor="middle" font-size="14.5" fill="#094854">this array is the memory</text>
+      </g>
+      <g data-step="4" data-cue="draw" data-delay="1300" data-ms="600">
         <path d="M120 296 C 120 336, 210 336, 220 304" fill="none" stroke="#039695" stroke-width="2.4" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="4" data-cue="write" data-delay="1600">
+        <text x="56" y="262" font-size="15.5" fill="#2A2724">You: ▍</text>
         <text x="240" y="340" font-size="14.5" fill="#094854">…and wait for the next one</text>
       </g>
     </svg>
@@ -557,35 +584,63 @@ npm run build             <span class="c"># the types</span></pre>
       <rect x="246" y="112" width="836" height="300" rx="14" fill="none" stroke="#039695" stroke-width="2" stroke-dasharray="8 6"/>
       <text x="1070" y="400" text-anchor="end" font-size="15" fill="#094854">repeat while it asks for tools</text>
 
-      <g id="ask" data-step="1" data-cue="fade">
+      <g data-step="1" data-cue="draw" data-ms="600">
         <path d="M110 94 L390 94" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="200">
         <text x="250" y="84" text-anchor="middle" font-size="15.5" fill="#2A2724">What is this project called?</text>
-        <path d="M400 150 L710 150" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="1" data-cue="pop" data-delay="700">
         <circle cx="372" cy="150" r="15" fill="#F76C37"/>
         <text x="372" y="156" text-anchor="middle" font-size="16" fill="#1B1B1B">1</text>
+      </g>
+      <g data-step="1" data-cue="draw" data-delay="900" data-ms="550">
+        <path d="M400 150 L710 150" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="1100">
         <text x="556" y="140" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages + tools: [read_file]</text>
       </g>
 
-      <g data-step="2" data-cue="fade">
+      <g data-step="2" data-cue="draw" data-ms="550">
         <path d="M720 196 L410 196" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="200">
         <text x="566" y="186" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">read_file("package.json")</text>
       </g>
 
-      <g data-step="3" data-cue="fade">
+      <g data-step="3" data-cue="draw" data-ms="700">
         <path d="M400 242 L980 242" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="250">
         <text x="690" y="232" text-anchor="middle" font-size="15.5" fill="#2A2724">the harness runs it, not the model</text>
+      </g>
+      <g data-step="3" data-cue="draw" data-delay="1000" data-ms="700">
         <path d="M990 288 L410 288" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="1250">
         <text x="696" y="278" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">{ "name": "coding-agent-workshop" }</text>
       </g>
 
-      <g data-step="4" data-cue="fade">
-        <path d="M400 334 L710 334" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      <g data-step="4" data-cue="pop">
         <circle cx="372" cy="334" r="15" fill="#F76C37"/>
         <text x="372" y="340" text-anchor="middle" font-size="16" fill="#1B1B1B">2</text>
+      </g>
+      <g data-step="4" data-cue="draw" data-delay="200" data-ms="550">
+        <path d="M400 334 L710 334" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="4" data-cue="write" data-delay="400">
         <text x="556" y="324" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">messages + the result</text>
+      </g>
+      <g data-step="4" data-cue="draw" data-delay="850" data-ms="550">
         <path d="M720 380 L410 380" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="4" data-cue="write" data-delay="1050">
         <text x="566" y="370" text-anchor="middle" font-size="15.5" fill="#2A2724">It's called coding-agent-workshop.</text>
+      </g>
+      <g data-step="4" data-cue="draw" data-delay="1500" data-ms="500">
         <path d="M400 440 L120 440" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="4" data-cue="write" data-delay="1650">
         <text x="256" y="462" text-anchor="middle" font-size="15.5" fill="#2A2724">prints the answer</text>
       </g>
     </svg>
@@ -605,31 +660,50 @@ npm run build             <span class="c"># the types</span></pre>
       <text x="120" y="146" text-anchor="middle" font-size="22" fill="#2A2724">The model</text>
       <text x="120" y="176" text-anchor="middle" font-size="15" fill="#2A2724">asks for a tool</text>
 
-      <path d="M220 151 L392 151" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="306" y="136" text-anchor="middle" font-size="13.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">bash("rm -rf dist")</text>
-
       <rect x="400" y="26" width="270" height="250" rx="14" fill="#FEEDE3" stroke="#F76C37" stroke-width="3"/>
       <text x="535" y="96" text-anchor="middle" font-size="24" fill="#2A2724">The hook</text>
       <text x="535" y="130" text-anchor="middle" font-size="15.5" fill="#2A2724">your code, before every tool</text>
       <text x="535" y="166" text-anchor="middle" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2A2724">rules + settings.json</text>
       <text x="535" y="208" text-anchor="middle" font-size="15.5" fill="#964E34">the model can't turn it off</text>
 
-      <path d="M670 52 L818 52" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <path d="M670 151 L818 151" fill="none" stroke="#EEA306" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <path d="M670 250 L818 250" fill="none" stroke="#F76C37" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="744" y="40" text-anchor="middle" font-size="15" fill="#2A2724">allow</text>
-      <text x="744" y="139" text-anchor="middle" font-size="15" fill="#2A2724">ask</text>
-      <text x="744" y="238" text-anchor="middle" font-size="15" fill="#2A2724">deny</text>
+      <g data-step="1" data-cue="draw" data-ms="550">
+        <path d="M220 151 L392 151" fill="none" stroke="#2A2724" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="250">
+        <text x="306" y="136" text-anchor="middle" font-size="13.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#964E34">bash("rm -rf dist")</text>
+      </g>
 
-      <rect x="828" y="26" width="250" height="52" rx="10" fill="#EDF1EA" stroke="#4A7D4B" stroke-width="2.4"/>
-      <text x="953" y="58" text-anchor="middle" font-size="17" fill="#2A2724">the tool runs</text>
-      <rect x="828" y="125" width="250" height="52" rx="10" fill="#FAEED3" stroke="#EEA306" stroke-width="2.4"/>
-      <text x="953" y="157" text-anchor="middle" font-size="17" fill="#2A2724">you answer y / N</text>
-      <rect x="828" y="224" width="250" height="52" rx="10" fill="#FEEDE3" stroke="#F76C37" stroke-width="2.4"/>
-      <text x="953" y="256" text-anchor="middle" font-size="17" fill="#2A2724">refused, with the reason</text>
+      <g data-step="2" data-cue="draw" data-ms="450">
+        <path d="M670 52 L818 52" fill="none" stroke="#4A7D4B" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="200">
+        <text x="744" y="40" text-anchor="middle" font-size="15" fill="#2A2724">allow</text>
+        <rect x="828" y="26" width="250" height="52" rx="10" fill="#EDF1EA" stroke="#4A7D4B" stroke-width="2.4"/>
+        <text x="953" y="58" text-anchor="middle" font-size="17" fill="#2A2724">the tool runs</text>
+      </g>
+      <g data-step="2" data-cue="draw" data-delay="700" data-ms="450">
+        <path d="M670 151 L818 151" fill="none" stroke="#EEA306" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="900">
+        <text x="744" y="139" text-anchor="middle" font-size="15" fill="#2A2724">ask</text>
+        <rect x="828" y="125" width="250" height="52" rx="10" fill="#FAEED3" stroke="#EEA306" stroke-width="2.4"/>
+        <text x="953" y="157" text-anchor="middle" font-size="17" fill="#2A2724">you answer y / N</text>
+      </g>
+      <g data-step="2" data-cue="draw" data-delay="1400" data-ms="450">
+        <path d="M670 250 L818 250" fill="none" stroke="#F76C37" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="1600">
+        <text x="744" y="238" text-anchor="middle" font-size="15" fill="#2A2724">deny</text>
+        <rect x="828" y="224" width="250" height="52" rx="10" fill="#FEEDE3" stroke="#F76C37" stroke-width="2.4"/>
+        <text x="953" y="256" text-anchor="middle" font-size="17" fill="#2A2724">refused, with the reason</text>
+      </g>
 
-      <path d="M953 276 L953 306 L120 306 L120 216" fill="none" stroke="#2A2724" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#sk-head)"/>
-      <text x="536" y="334" text-anchor="middle" font-size="15" fill="#2A2724">a result or a refusal goes back as an ordinary tool result</text>
+      <g data-step="3" data-cue="draw" data-ms="1000">
+        <path d="M953 276 L953 306 L120 306 L120 216" fill="none" stroke="#2A2724" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="500">
+        <text x="536" y="334" text-anchor="middle" font-size="15" fill="#2A2724">a result or a refusal goes back as an ordinary tool result</text>
+      </g>
     </svg>
   </figure>
 
@@ -645,7 +719,7 @@ npm run build             <span class="c"># the types</span></pre>
       <p><code>find -delete</code> never says <code>rm</code>. The real boundary is a sandbox.</p>
     </div>
   </div>
-  <aside class="notes"><strong class="when">⏱ 17:55–18:10, if time · Lesson 12</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.</aside>
+  <aside class="notes"><strong class="when">⏱ 17:55–18:10, if time · Lesson 12</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.<br>Three presses: the request, allow / ask / deny, the result going back.</aside>
 </section>
 
 <!-- 9 ─ skills -->
@@ -656,7 +730,7 @@ npm run build             <span class="c"># the types</span></pre>
 
   <div class="cols">
     <div>
-      <div class="card">
+      <div class="card" data-step="1" data-cue="sketch">
         <h3>.agents/skills/tdd/SKILL.md</h3>
         <pre>---
 <span class="you">name:</span> tdd
@@ -671,12 +745,12 @@ npm run build             <span class="c"># the types</span></pre>
     </div>
 
     <div>
-      <div class="step"><div class="num">1</div><div class="body"><b>Always: every skill's name and description, in the system message</b></div></div>
-      <div class="step"><div class="num">2</div><div class="body"><b>When it fits: the model calls <code>skill("tdd")</code> and gets the body</b></div></div>
-      <div class="step"><div class="num">3</div><div class="body"><b>If it needs more: the scripts and files beside it</b></div></div>
+      <div class="step" data-step="2" data-cue="write"><div class="num">1</div><div class="body"><b>Always: every skill's name and description, in the system message</b></div></div>
+      <div class="step" data-step="3" data-cue="write"><div class="num">2</div><div class="body"><b>When it fits: the model calls <code>skill("tdd")</code> and gets the body</b></div></div>
+      <div class="step" data-step="4" data-cue="write"><div class="num">3</div><div class="body"><b>If it needs more: the scripts and files beside it</b></div></div>
     </div>
   </div>
-  <aside class="notes"><strong class="when">⏱ If time · Lesson 14</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.</aside>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 14</strong><br>15 min left (17:55–18:10) for lessons 11–15 and kata part two. Retro 18:10–18:30, hard stop at 18:30.<br>Four presses: the file, then the three levels.</aside>
 </section>
 
 <!-- 10 ─ main alone -->
@@ -689,24 +763,42 @@ npm run build             <span class="c"># the types</span></pre>
     <svg viewBox="0 0 1100 360" role="img" aria-label="One conversation holding the question, every file that was read, and the summary. It grew from 800 to 9834 prompt tokens.">
       <rect x="300" y="20" width="500" height="320" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
       <text x="550" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">main conversation</text>
-      <rect x="330" y="70" width="440" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <text x="350" y="92" font-size="15" fill="currentColor">your question</text>
-      <rect x="330" y="114" width="440" height="150" rx="7" fill="#FEEDE3" stroke="#F76C37" stroke-width="2"/>
-      <text x="350" y="142" font-size="15" font-weight="700" fill="#964E34">001-single-turn.md</text>
-      <text x="350" y="168" font-size="15" font-weight="700" fill="#964E34">002-stateless-agent-loop.md</text>
-      <text x="350" y="194" font-size="15" font-weight="700" fill="#964E34">003-stateful-agent-loop.md</text>
-      <text x="350" y="220" font-size="15" fill="#964E34">… every file, in full</text>
-      <text x="350" y="248" font-size="13" fill="#964E34" opacity=".85">sent again with every request from now on</text>
-      <rect x="330" y="274" width="440" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <text x="350" y="296" font-size="15" fill="currentColor">fifteen lines of summary</text>
-      <text x="850" y="100" font-size="16" fill="currentColor" opacity=".7">800 tokens</text>
-      <text x="850" y="200" font-size="26" fill="#964E34">↓</text>
-      <text x="850" y="298" font-size="22" font-weight="700" fill="#964E34">9834 tokens</text>
+      <g data-step="1" data-cue="write">
+        <rect x="330" y="70" width="440" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="350" y="92" font-size="15" fill="currentColor">your question</text>
+        <text x="850" y="100" font-size="16" fill="currentColor" opacity=".7">800 tokens</text>
+      </g>
+      <g data-step="2" data-cue="write">
+        <rect x="330" y="114" width="440" height="150" rx="7" fill="#FEEDE3" stroke="#F76C37" stroke-width="2"/>
+        <text x="350" y="142" font-size="15" font-weight="700" fill="#964E34">001-single-turn.md</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="300">
+        <text x="350" y="168" font-size="15" font-weight="700" fill="#964E34">002-stateless-agent-loop.md</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="600">
+        <text x="350" y="194" font-size="15" font-weight="700" fill="#964E34">003-stateful-agent-loop.md</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="900">
+        <text x="350" y="220" font-size="15" fill="#964E34">… every file, in full</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="1300">
+        <text x="350" y="248" font-size="13" fill="#964E34" opacity=".85">sent again with every request from now on</text>
+      </g>
+      <g data-step="3" data-cue="write">
+        <rect x="330" y="274" width="440" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="350" y="296" font-size="15" fill="currentColor">fifteen lines of summary</text>
+      </g>
+      <g data-step="3" data-cue="draw" data-delay="400" data-ms="600">
+        <path d="M870 118 L870 270" fill="none" stroke="#F76C37" stroke-width="2.4" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="3" data-cue="pop" data-delay="900">
+        <text x="850" y="298" font-size="22" font-weight="700" fill="#964E34">9834 tokens</text>
+      </g>
     </svg>
     <figcaption>Then “What is the capital of France?” costs <b id="big-prompt">9834 prompt tokens</b>. Measured, in <code>agent.log</code>.</figcaption>
-    <i data-step="1" data-cue="mark" data-for="#big-prompt" data-mark="underline"></i>
+    <i data-step="4" data-cue="mark" data-for="#big-prompt" data-mark="underline"></i>
   </figure>
-  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br>One press underlines the 9834 tokens.</aside>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br>Four presses: the question, the files piling in, the summary and 9834 tokens, then the underline.</aside>
 </section>
 
 <!-- 11 ─ one subagent -->
@@ -723,29 +815,62 @@ npm run build             <span class="c"># the types</span></pre>
       </defs>
       <rect x="60" y="60" width="380" height="240" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
       <text x="250" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">main conversation</text>
-      <text x="90" y="136" font-size="15" fill="currentColor">your question</text>
-      <text x="90" y="170" font-size="15" fill="currentColor">subagent(“Read every spec…”)</text>
-      <text x="90" y="204" font-size="15" font-weight="700" fill="#964E34">fifteen lines of summary</text>
-      <text x="90" y="238" font-size="15" fill="currentColor">capital of France?</text>
-      <text x="250" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">1736 tokens</text>
+      <g data-step="1" data-cue="write">
+        <text x="90" y="136" font-size="15" fill="currentColor">your question</text>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="350">
+        <text x="90" y="170" font-size="15" fill="currentColor">subagent(“Read every spec…”)</text>
+      </g>
+      <g data-step="1" data-cue="draw" data-delay="900" data-ms="550">
+        <line x1="440" y1="150" x2="650" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#s1)"/>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="1050">
+        <text x="545" y="138" text-anchor="middle" font-size="14" fill="currentColor">the task</text>
+      </g>
 
-      <rect x="660" y="60" width="380" height="240" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="850" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#964E34">subagent's conversation</text>
-      <text x="690" y="136" font-size="15" fill="#964E34">system message + the task</text>
-      <text x="690" y="170" font-size="15" fill="#964E34">every file, in full</text>
-      <text x="690" y="204" font-size="15" font-weight="700" fill="#964E34">fifteen lines of summary</text>
-      <text x="850" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="#964E34">9464 tokens, thrown away</text>
-      <path d="M985 140 C 1030 140, 1030 214, 985 214 C 950 214, 950 160, 975 146" fill="none" stroke="#039695" stroke-width="2.6" marker-end="url(#sk-head)"/>
-      <text x="990" y="242" text-anchor="middle" font-size="15" fill="#094854">its own loop</text>
+      <g data-step="2" data-cue="write">
+        <rect x="660" y="60" width="380" height="240" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="850" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#964E34">subagent's conversation</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="450">
+        <text x="690" y="136" font-size="15" fill="#964E34">system message + the task</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="800">
+        <text x="690" y="170" font-size="15" fill="#964E34">every file, in full</text>
+      </g>
+      <g data-step="2" data-cue="draw" data-delay="1000" data-ms="900">
+        <path d="M985 140 C 1030 140, 1030 214, 985 214 C 950 214, 950 160, 975 146" fill="none" stroke="#039695" stroke-width="2.6" marker-end="url(#sk-head)"/>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="1500">
+        <text x="990" y="242" text-anchor="middle" font-size="15" fill="#094854">its own loop</text>
+      </g>
+      <g data-step="2" data-cue="write" data-delay="1800">
+        <text x="690" y="204" font-size="15" font-weight="700" fill="#964E34">fifteen lines of summary</text>
+      </g>
 
-      <line x1="440" y1="150" x2="650" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#s1)"/>
-      <text x="545" y="138" text-anchor="middle" font-size="14" fill="currentColor">the task</text>
-      <line x1="660" y1="216" x2="450" y2="216" stroke="#F76C37" stroke-width="2.4" marker-end="url(#s2)"/>
-      <text x="545" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#964E34">only the final answer</text>
+      <g data-step="3" data-cue="draw" data-ms="550">
+        <line x1="660" y1="216" x2="450" y2="216" stroke="#F76C37" stroke-width="2.4" marker-end="url(#s2)"/>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="200">
+        <text x="545" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#964E34">only the final answer</text>
+      </g>
+      <g data-step="3" data-cue="write" data-delay="600">
+        <text x="90" y="204" font-size="15" font-weight="700" fill="#964E34">fifteen lines of summary</text>
+      </g>
+      <g data-step="3" data-cue="stamp" data-delay="1100">
+        <text x="850" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="#964E34">9464 tokens, thrown away</text>
+      </g>
+
+      <g data-step="4" data-cue="write">
+        <text x="90" y="238" font-size="15" fill="currentColor">capital of France?</text>
+      </g>
+      <g data-step="4" data-cue="pop" data-delay="500">
+        <text x="250" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">1736 tokens</text>
+      </g>
     </svg>
     <figcaption>Same task, same question about France: <b>9834 → 1736 prompt tokens</b> in the main conversation.</figcaption>
   </figure>
-  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br></aside>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br>Four presses: hand over the task, the subagent works, only the answer comes back, then France at 1736 tokens.</aside>
 </section>
 
 <!-- 12 ─ three subagents -->
@@ -763,28 +888,46 @@ npm run build             <span class="c"># the types</span></pre>
       <rect x="60" y="120" width="300" height="140" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
       <text x="210" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">main agent</text>
       <text x="210" y="196" text-anchor="middle" font-size="15" fill="currentColor">three tasks, three answers</text>
-      <text x="210" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">1797 tokens</text>
 
-      <rect x="680" y="20" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="705" y="58" font-size="17" font-weight="700" fill="#964E34">subagent: src</text>
-      <text x="705" y="88" font-size="16" fill="#964E34">3406 tokens</text>
-      <rect x="680" y="145" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="705" y="183" font-size="17" font-weight="700" fill="#964E34">subagent: test</text>
-      <text x="705" y="213" font-size="16" fill="#964E34">17159 tokens</text>
-      <rect x="680" y="270" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="705" y="308" font-size="17" font-weight="700" fill="#964E34">subagent: docs</text>
-      <text x="705" y="338" font-size="16" fill="#964E34">26990 tokens</text>
+      <g data-step="1" data-cue="draw" data-ms="1200">
+        <line x1="360" y1="150" x2="670" y2="58" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
+        <line x1="360" y1="183" x2="670" y2="183" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
+        <line x1="360" y1="218" x2="670" y2="318" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="350">
+        <rect x="680" y="20" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="705" y="58" font-size="17" font-weight="700" fill="#964E34">subagent: src</text>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="750">
+        <rect x="680" y="145" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="705" y="183" font-size="17" font-weight="700" fill="#964E34">subagent: test</text>
+      </g>
+      <g data-step="1" data-cue="write" data-delay="1150">
+        <rect x="680" y="270" width="360" height="90" rx="12" fill="#FEEDE3" stroke="#F76C37" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="705" y="308" font-size="17" font-weight="700" fill="#964E34">subagent: docs</text>
+      </g>
 
-      <line x1="360" y1="150" x2="670" y2="58" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
-      <line x1="680" y1="82" x2="372" y2="172" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
-      <line x1="360" y1="183" x2="670" y2="183" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
-      <line x1="680" y1="203" x2="372" y2="203" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
-      <line x1="360" y1="218" x2="670" y2="318" stroke="currentColor" stroke-width="2" marker-end="url(#p1)"/>
-      <line x1="680" y1="340" x2="372" y2="240" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
+      <g data-step="2" data-cue="pop">
+        <text x="705" y="88" font-size="16" fill="#964E34">3406 tokens</text>
+      </g>
+      <g data-step="2" data-cue="pop" data-delay="250">
+        <text x="705" y="213" font-size="16" fill="#964E34">17159 tokens</text>
+      </g>
+      <g data-step="2" data-cue="pop" data-delay="500">
+        <text x="705" y="338" font-size="16" fill="#964E34">26990 tokens</text>
+      </g>
+      <g data-step="2" data-cue="draw" data-delay="900" data-ms="1200">
+        <line x1="680" y1="82" x2="372" y2="172" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
+        <line x1="680" y1="203" x2="372" y2="203" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
+        <line x1="680" y1="340" x2="372" y2="240" stroke="#F76C37" stroke-width="2.2" marker-end="url(#p2)"/>
+      </g>
+      <g data-step="2" data-cue="pop" data-delay="2100">
+        <text x="210" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">1797 tokens</text>
+      </g>
     </svg>
     <figcaption>Lesson 15 runs them one after another: about a minute. <b>Running them at the same time is the stretch.</b></figcaption>
   </figure>
-  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br></aside>
+  <aside class="notes"><strong class="when">⏱ If time · Lesson 15</strong><br>Two presses: three tasks go out, three answers come back.</aside>
 </section>
 
 <!-- 13 ─ takeaways -->
